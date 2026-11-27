@@ -53,7 +53,7 @@ func _ready() -> void:
 	spawn_timer = randf_range(0.12, 0.30)
 	update_shader_ripples()
 	LocalDialogue.availability_changed.connect(_on_dialogue_checked)
-	if not LocalDialogue.checking and not LocalDialogue.available:
+	if not LocalDialogue.checking:
 		call_deferred("_on_dialogue_checked")
 
 
@@ -121,7 +121,11 @@ func show_notice(message: String) -> void:
 
 
 func _on_dialogue_checked() -> void:
-	if not LocalDialogue.available and not LocalDialogue.checking:
+	if LocalDialogue.checking:
+		return
+	if LocalDialogue.available and LocalDialogue.backend == "llama":
+		menu_notice.show_message("Ps:由于接入大模型的原因，推荐游玩电脑显卡配置应在3060以上。\n\n如果游玩过程中由于大模型的问题影响体验，请将游戏可执行文件同目录下的AI文件夹完全删去。")
+	elif not LocalDialogue.available:
 		menu_notice.show_message("由于当前设备或本地模型环境不支持，社交功能中的本地模型对话暂不可用。\n\n%s\n\n其他剧情与社交操作仍可继续。" % LocalDialogue.reason)
 
 

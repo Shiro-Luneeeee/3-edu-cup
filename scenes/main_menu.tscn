@@ -4,14 +4,14 @@
 [ext_resource type="Shader" uid="uid://bclcdu2vj21cb" path="res://shaders/menu_ripples.gdshader" id="2_shader"]
 [ext_resource type="Texture2D" uid="uid://c1tjsdn2j26ti" path="res://images/main_menu_background.png" id="3_background"]
 [ext_resource type="AudioStream" uid="uid://c4rtxwcn0t0fh" path="res://audio/music/Mateus Asato - Kyoto’s Jam.mp3" id="4_music"]
-[ext_resource type="Texture2D" path="res://images/ui/summer_title.png" id="5_title"]
+[ext_resource type="Texture2D" uid="uid://crxbnvy2ysawo" path="res://images/ui/summer_title.png" id="5_title"]
 [ext_resource type="Texture2D" uid="uid://c5k1nfkt5688b" path="res://images/ui/gallary.png" id="6_gallary"]
 [ext_resource type="Texture2D" uid="uid://bg283kfb6dvkw" path="res://images/ui/continue.png" id="7_continue"]
 [ext_resource type="Texture2D" uid="uid://trj60yn6i4sx" path="res://images/ui/new_game.png" id="8_new_game"]
 [ext_resource type="Texture2D" uid="uid://c10a31tewk64y" path="res://images/ui/settings.png" id="9_settings"]
 [ext_resource type="Shader" uid="uid://cxbtnjcn6x5w2" path="res://shaders/menu_ink_weight.gdshader" id="10_ink_weight"]
 [ext_resource type="Shader" uid="uid://chs1snbeorjc1" path="res://shaders/menu_flower_glow.gdshader" id="11_flower_glow"]
-[ext_resource type="Texture2D" path="res://images/ui/quit.png" id="12_quit"]
+[ext_resource type="Texture2D" uid="uid://co38cfj1c6tlf" path="res://images/ui/quit.png" id="12_quit"]
 [ext_resource type="PackedScene" path="res://scenes/model_notice.tscn" id="13_notice"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ripples"]
@@ -26,23 +26,33 @@ shader = ExtResource("11_flower_glow")
 shader_parameter/reveal_progress = 1.12
 shader_parameter/glow_strength = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_menu_ink_weight"]
-shader = ExtResource("10_ink_weight")
-shader_parameter/spread_px = 5.0
-shader_parameter/extra_opacity = 0.24
-shader_parameter/glow_pink = Color(0.992, 0.71, 0.784, 1)
-shader_parameter/glow_green = Color(0.788, 0.886, 0.376, 1)
-shader_parameter/glow_yellow = Color(0.992, 0.898, 0.267, 1)
-shader_parameter/color_flow_speed = 0.055
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_title"]
 shader = ExtResource("10_ink_weight")
 shader_parameter/spread_px = 3.0
 shader_parameter/extra_opacity = 0.55
 shader_parameter/white_ink = true
+shader_parameter/glow_pink = Color(0.992, 0.71, 0.784, 1)
+shader_parameter/glow_green = Color(0.788, 0.886, 0.376, 1)
+shader_parameter/glow_yellow = Color(0.992, 0.898, 0.267, 1)
+shader_parameter/color_flow_speed = 0.055
 shader_parameter/include_pink_glow = false
 shader_parameter/breath_scale = 0.012
 shader_parameter/breath_rise = 0.01
+shader_parameter/button_feedback = Vector2(0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_menu_ink_weight"]
+shader = ExtResource("10_ink_weight")
+shader_parameter/spread_px = 5.0
+shader_parameter/extra_opacity = 0.24
+shader_parameter/white_ink = false
+shader_parameter/glow_pink = Color(0.992, 0.71, 0.784, 1)
+shader_parameter/glow_green = Color(0.788, 0.886, 0.376, 1)
+shader_parameter/glow_yellow = Color(0.992, 0.898, 0.267, 1)
+shader_parameter/color_flow_speed = 0.055
+shader_parameter/include_pink_glow = true
+shader_parameter/breath_scale = 0.0
+shader_parameter/breath_rise = 0.0
+shader_parameter/button_feedback = Vector2(0, 0)
 
 [node name="MainMenu" type="Control" unique_id=1817041366]
 layout_mode = 3
@@ -158,13 +168,13 @@ texture_normal = ExtResource("9_settings")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="QuitButton" type="TextureButton" parent="MenuColumn"]
+[node name="QuitButton" type="TextureButton" parent="MenuColumn" unique_id=39078460]
 material = SubResource("ShaderMaterial_menu_ink_weight")
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_vertical = 3
-mouse_default_cursor_shape = 2
 tooltip_text = "退出游戏"
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("12_quit")
 ignore_texture_size = true
 stretch_mode = 5
@@ -186,7 +196,8 @@ theme_override_colors/font_color = Color(0.12, 0.19, 0.32, 0.9)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 0.8)
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 16
-text = "v0.2.1"
+text = "v6.2"
 horizontal_alignment = 2
 
-[node name="MenuNotice" parent="." instance=ExtResource("13_notice")]
+[node name="MenuNotice" parent="." unique_id=582681783 instance=ExtResource("13_notice")]
+layout_mode = 1
